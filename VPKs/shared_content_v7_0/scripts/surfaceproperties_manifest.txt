@@ -12,6 +12,7 @@ surfaceproperties_manifest
 	
 	// List additional surface property files here:
 	"file"		"scripts/surfaceproperties_hl2.txt"
+	"file"		"scripts/surfaceproperties_ep2.txt"
 
 	// Mapbase utility surface properties
 	"file"		"scripts/surfaceproperties_mapbase.txt"	
