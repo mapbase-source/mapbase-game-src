@@ -1,0 +1,97 @@
+"GameInfo"
+{
+	game 	"My Mapbase HL2MP Mod"
+	title	"HALF+LIFE'"
+	title2	"deathmatch"
+	type multiplayer_only
+	GameData	"bin/hl2mp.fgd"
+	nomodels 0
+	nohimodel 1
+	nocrosshair 1
+	supportsvr	0
+	hidden_maps
+	{
+		"test_speakers"		1
+		"test_hardware"		1
+	}
+
+	// All versions run on the EP2 version of the flashlight by default,
+	// but you could use this setting to make it run on the HL2 & EP1 version of the flashlight,
+	// which runs on the player's own aux power.
+	use_legacy_flashlight 1
+	
+	// Indicates this is an original Mapbase mod and not just a mod using its features.
+	mapbase_core 1
+
+	icon		"resource/icon1"
+
+	FileSystem
+	{
+		SteamAppId				243750		// This sets the app ID in Steam
+		
+		SearchPaths
+		{
+			// First, mount all user customizations.  This will search for VPKs and subfolders
+			// and mount them in alphabetical order.  The easiest way to distribute a mod is to
+			// pack up the custom content into a VPK.  To "install" a mod, just drop it in this
+			// folder.
+			//
+			// Note that this folder is scanned only when the game is booted.
+			game+mod+addon			|gameinfo_path|custom/*
+
+			// Now search loose files.  We'll set the directory containing the gameinfo.txt file
+			// as the first "mod" search path (after any user customizations).  This is also the one
+			// that's used when writing to the "mod" path.
+			game+game_write+mod+mod_write+default_write_path		|gameinfo_path|.
+			gamebin				|gameinfo_path|bin
+
+			// MAPBASE: Get our shared mapbase files.
+			game				|gameinfo_path|mapbase/mb2_hl2mp_content.vpk
+			game				|gameinfo_path|mapbase/mb2_hl2_content.vpk
+			game				|gameinfo_path|mapbase/mb2_shared_content.vpk
+			game				|gameinfo_path|mapbase/mb2_shared_shaders.vpk
+
+			// We search VPK files before ordinary folders, because most files will be found in
+			// VPK and we can avoid making thousands of file system calls to attempt to open files
+			// in folders where they don't exist.  (Searching a VPK is much faster than making an operating
+			// system call.)
+			game+mod			|appid_243750|hl2mp/hl2mp_english.vpk
+			game+mod			|appid_243750|hl2mp/hl2mp_pak.vpk
+
+			game				|appid_243750|hl2_complete/hl2_complete_textures.vpk
+			game				|appid_243750|hl2_complete/hl2_complete_sound_vo_english.vpk
+			game				|appid_243750|hl2_complete/hl2_complete_sound_misc.vpk
+			game				|appid_243750|hl2_complete/hl2_complete_misc.vpk
+
+			game				|appid_243750|hl2/hl2_textures.vpk
+			game				|appid_243750|hl2/hl2_sound_vo_english.vpk
+			game				|appid_243750|hl2/hl2_sound_misc.vpk
+			game				|appid_243750|hl2/hl2_misc.vpk
+
+	  		game				|appid_243750|sourcetest/sourcetest_pak.vpk // sourcetest has Lost Coast content
+
+			platform			|appid_243750|platform/platform_misc.vpk
+
+			game				|gameinfo_path|mapbase // MAPBASE: Most files are mounted in VPKs above
+			game				|appid_243750|hl2mp
+
+			// Last, mount in shared HL2 loose files
+			game				|appid_243750|hl2_complete
+			game				|appid_243750|hl2
+			platform			|appid_243750|platform
+
+			// Random files downloaded from gameservers go into a seperate directory, so
+			// that it's easy to keep those files segregated from the official game files
+			// or customizations intentially installed by the user.
+			//
+			// This directory is searched LAST.  If you visit a server and download
+			// a custom model, etc, we don't want that file to override the default
+			// game file indefinitely (after you have left the server).  Servers CAN have
+			// custom content that overrides the default game files, it just needs to be
+			// packed up in the .bsp file so that it will be mounted as a map search pack.
+			// The map search pack is mounted at the top of the search path list,
+			// but only while you are connected that server and on that map.
+			game+download	|gameinfo_path|download
+		}
+	}
+}
