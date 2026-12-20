@@ -33,7 +33,9 @@
 
 			// MAPBASE: Get our shared mapbase files.
 			game				|gameinfo_path|mapbase/mb2_episodic_content.vpk
+			game				|gameinfo_path|mapbase/mb2_episodic_scenes.vpk
 			game				|gameinfo_path|mapbase/mb2_hl2_content.vpk
+			game				|gameinfo_path|mapbase/mb2_hl2_scenes.vpk
 			game				|gameinfo_path|mapbase/mb2_shared_content.vpk
 			game				|gameinfo_path|mapbase/mb2_shared_shaders_sp.vpk
 

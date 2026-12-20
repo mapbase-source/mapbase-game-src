@@ -33,7 +33,9 @@
 
 			// MAPBASE: Get our shared mapbase files.
 			game				|gameinfo_path|mapbase/mb2_episodic_content.vpk
+			game				|gameinfo_path|mapbase/mb2_episodic_scenes.vpk
 			game				|gameinfo_path|mapbase/mb2_hl2_content.vpk
+			game				|gameinfo_path|mapbase/mb2_hl2_scenes.vpk
 			game				|gameinfo_path|mapbase/mb2_shared_content.vpk
 			game				|gameinfo_path|mapbase/mb2_shared_shaders.vpk
 
@@ -46,10 +48,10 @@
 			game				|appid_243750|hl2_complete/hl2_complete_sound_misc.vpk
 			game				|appid_243750|hl2_complete/hl2_complete_misc.vpk
 
-			game				|appid_243730|ep2/ep2_english.vpk
-			game				|appid_243730|ep2/ep2_pak.vpk
-			game				|appid_243730|episodic/ep1_english.vpk
-			game				|appid_243730|episodic/ep1_pak.vpk
+			game				|appid_220|ep2/ep2_english.vpk
+			game				|appid_220|ep2/ep2_pak.vpk
+			game				|appid_220|episodic/ep1_english.vpk
+			game				|appid_220|episodic/ep1_pak.vpk
 
 			game				|appid_243750|hl2/hl2_textures.vpk
 			game				|appid_243750|hl2/hl2_sound_vo_english.vpk
@@ -63,8 +65,8 @@
 			// Last, mount in shared HL2 loose files
 			game				|gameinfo_path|mapbase // MAPBASE: Most files are mounted in VPKs above
 			game				|appid_243750|hl2_complete
-			game				|appid_243730|ep2
-			game				|appid_243730|episodic
+			game				|appid_220|ep2
+			game				|appid_220|episodic
 			game				|appid_243750|hl2
 			platform			|appid_243750|platform
 		}
