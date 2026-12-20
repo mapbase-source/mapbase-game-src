@@ -4,12 +4,31 @@
 ConsoleGroups
 {
 	// 
-	// General
+	// Base
 	// 
 	"Mapbase misc."
 	{
 		"MessageColor" "192 128 224 255"
 	}
+	
+	"Response System"
+	{
+		"MessageColor" "255 224 224 255"
+	}
+	
+	"VScript"
+	{
+		"MessageColor" "192 224 240 255"
+	}
+	
+	"VScript print"
+	{
+		"MessageColor" "80 186 255 255"
+	}
+	
+	// 
+	// Game
+	// 
 	
 	"Physics"
 	{
@@ -21,14 +40,6 @@ ConsoleGroups
 		"MessageColor" "220 170 220 255"
 	}
 	
-	"Response System"
-	{
-		"MessageColor" "255 224 224 255"
-	}
-	
-	// 
-	// Game
-	// 
 	"NPC AI"
 	{
 		"MessageColor" "240 160 200 255"
@@ -49,16 +60,13 @@ ConsoleGroups
 		"MessageColor" "240 224 180 255"
 	}
 	
-	// 
-	// VScript
-	// 
-	"VScript"
+	"Death Notice"
 	{
-		"MessageColor" "192 224 240 255"
+		"MessageColor" "255 224 128 255"
 	}
 	
-	"VScript print"
+	"Game Coordinator"
 	{
-		"MessageColor" "80 186 255 255"
+		"MessageColor" "255 160 48 255"
 	}
 }
